@@ -88,6 +88,16 @@ header {
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo img {
+    height: 36px;
+    width: auto;
+}
 
 nav a {
     color: var(--btc-orange);
