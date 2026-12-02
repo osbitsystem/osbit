@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OSBIT | Galactic Operating System & Decentralized Node</title>
+    <link rel="stylesheet" href="css.css">
+</head>
+<body>
+
+    <canvas id="starfield"></canvas>
+    <div class="nebula-glow glow-1"></div>
+    <div class="nebula-glow glow-2"></div>
+    <div class="nebula-glow glow-3"></div>
+
+    <header>
+        <a href="#" class="logo">OSBIT // OS</a>
+        <nav>
+            <a href="#caracteristicas">Architecture</a>
+            <a href="#requisitos">PC Hardware</a>
+            <a href="#instalacion">Install Fork</a>
+            <a href="#verificacion">SHA-256</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="badge">⚡ Hardened Linux Kernel + Native OSBIT Node</div>
+        <h1>Digital Sovereignty on a <span>Galactic</span> Scale</h1>
+        <p>
+            <strong>OSBIT OS</strong> is a minimalist, hardened, and immutable operating system engineered to natively run the <strong>OSBIT Core</strong> Bitcoin fork, Lightning Network, and space-grade cryptographic tools.
+        </p>
+        <div class="cta-group">
+            <button class="btn-download" id="downloadBtn">
+                <span>⬇</span> DOWNLOAD OSBIT-OS v2.4.iso
+            </button>
+            <a href="#instalacion" class="btn-secondary">Installation Guide</a>
+        </div>
+        <div class="iso-meta">
+            Architecture: x86_64 (AMD64) | Size: 1.85 GB | License: MIT / Open Source
+        </div>
+    </section>
+
+    <section id="caracteristicas">
+        <h2 class="section-title">Why Run OSBIT OS?</h2>
+        <p class="section-subtitle">Built from the ground up with zero telemetry and no background bloat to maximize block validation speed.</p>
+        <div class="grid-3">
+            <div class="card">
+                <div class="card-icon">🛰️</div>
+                <h3>Native Tor & I2P Routing</h3>
+                <p>All P2P traffic from the OSBIT fork is automatically routed through encrypted tunnels, masking your real IP address from the network.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">⛓️</div>
+                <h3>Pre-compiled OSBIT Fork</h3>
+                <p>Ships with <code>osbitd</code>, <code>osbit-cli</code>, and an air-gapped RAM cold wallet ready to sync right out of the box.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🛡️</div>
+                <h3>Immutable Root Partition</h3>
+                <p>The core operating system mounts as read-only with cryptographic verification to prevent unauthorized tampering.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="requisitos">
+        <h2 class="section-title">PC Hardware Requirements</h2>
+        <p class="section-subtitle">Recommended specifications to deploy your machine as a sovereign workstation and full validating node.</p>
+        <table class="specs-table">
+            <thead>
+                <tr>
+                    <th>Component</th>
+                    <th>Minimum (Pruned Node)</th>
+                    <th>Recommended (Full Node + Indexer)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Processor (CPU)</strong></td>
+                    <td>64-bit Dual-Core (Intel Core i3 / AMD Ryzen 3)</td>
+                    <td>64-bit Quad-Core+ with AES-NI instructions</td>
+                </tr>
+                <tr>
+                    <td><strong>Memory (RAM)</strong></td>
+                    <td>4 GB DDR4</td>
+                    <td>16 GB DDR4 / DDR5 (for accelerated dbcache)</td>
+                </tr>
+                <tr>
+                    <td><strong>Storage</strong></td>
+                    <td>120 GB SATA SSD</td>
+                    <td>1 TB NVMe M.2 SSD (High IOPS throughput)</td>
+                </tr>
+                <tr>
+                    <td><strong>Network</strong></td>
+                    <td>25 Mbps Broadband</td>
+                    <td>100+ Mbps Symmetric Fiber (Open P2P Port 8338)</td>
+                </tr>
+                <tr>
+                    <td><strong>Boot / BIOS</strong></td>
+                    <td>UEFI / Legacy BIOS + 8 GB USB Drive</td>
+                    <td>UEFI with TPM 2.0 & USB 3.2 Boot Support</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section id="instalacion">
+        <h2 class="section-title">System & OSBIT Fork Installation</h2>
+        <p class="section-subtitle">Follow these steps to flash the ISO image onto your PC and launch your OSBIT fork node.</p>
+
+        <div class="steps">
+            <div class="step-item">
+                <div class="step-num">STEP 01 // FLASHING</div>
+                <h4>Create a Bootable USB</h4>
+                <p>Use <strong>BalenaEtcher</strong>, <strong>Rufus</strong>, or <code>dd</code> to flash <code>OSBIT-OS-v2.4.iso</code> onto an 8 GB or larger USB drive.</p>
+            </div>
+            <div class="step-item">
+                <div class="step-num">STEP 02 // BOOTING</div>
+                <h4>Boot from USB</h4>
+                <p>Restart your PC, open the Boot Menu (F12, F11, or ESC), select your USB drive, and run the graphical or CLI installer.</p>
+            </div>
+            <div class="step-item">
+                <div class="step-num">STEP 03 // FORK NODE</div>
+                <h4>Build or Launch OSBIT</h4>
+                <p>Open the OSBIT space terminal and run the following commands to configure and start the fork daemon.</p>
+            </div>
+        </div>
+
+        <div class="terminal-box">
+            <div class="terminal-header">
+                <div class="dots">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                </div>
+                <span class="terminal-title">bash — osbit-node@galaxy:~</span>
+                <button class="copy-btn" id="copyBtn">Copy Commands</button>
+            </div>
+            <pre id="install-code"><span class="comment"># 1. Verify SHA-256 checksum of the downloaded ISO</span>
+<span class="cmd">sha256sum</span> OSBIT-OS-v2.4.iso
+
+<span class="comment"># 2. Clone and update the official OSBIT fork repository (optional if pre-installed)</span>
+<span class="cmd">git clone</span> https://github.com && <span class="cmd">cd</span> osbit-core
+
+<span class="comment"># 3. Configure OSBIT node parameters (P2P Port 8338 / RPC Port 8339)</span>
+<span class="cmd">mkdir -p</span> ~/.osbit
+<span class="cmd">cat</span> &lt;&lt;EOF &gt; ~/.osbit/osbit.conf
+server=1
+daemon=1
+txindex=1
+port=8338
+rpcport=8339
+rpcuser=osbit_pioneer
+rpcpassword=$(openssl rand -hex 32)
+EOF
+
+<span class="comment"># 4. Start the OSBIT fork daemon and check block synchronization</span>
+<span class="cmd">osbitd</span> -conf=$HOME/.osbit/osbit.conf
+<span class="cmd">osbit-cli</span> getblockchaininfo</pre>
+        </div>
+    </section>
+
+    <section id="verificacion">
+        <div class="card verify-card">
+            <h3 class="verify-title">🔐 Official Cryptographic Signature (SHA-256)</h3>
+            <p class="verify-desc">Always verify the checksum before installing the operating system on your hardware:</p>
+            <code class="hash-code">
+                9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08  OSBIT-OS-v2.4-x86_64.iso
+            </code>
+        </div>
+    </section>
+
+    <footer>
+        <p><strong>OSBIT OS</strong> — Decentralized Open Source Project. Permissionless by design.</p>
+        <p class="footer-sub">Experimental fork compatible with Bitcoin Core & Lightning protocols.</p>
+    </footer>
+
+    <div class="modal" id="downloadModal">
+        <div class="modal-content">
+            <h2 class="modal-title">Initiating ISO Transmission</h2>
+            <p class="modal-desc">Connecting to decentralized orbital mirror...</p>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <p id="downloadStatus" class="modal-status">Preparing OSBIT-OS-v2.4.iso package (1.85 GB)...</p>
+            <button class="btn-secondary" id="closeModalBtn">Close Window</button>
+        </div>
+    </div>
+
+    <script src="js.js"></script>
+</body>
+</html>
