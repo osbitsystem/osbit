@@ -1,14 +1,14 @@
 @import url('https://googleapis.com');
 
 :root {
-    --bg-space: #04050c;
-    --neon-cyan: #00f3ff;
-    --neon-purple: #b537f2;
-    --btc-orange: #f7931a;
-    --glass-bg: rgba(15, 20, 40, 0.65);
-    --glass-border: rgba(0, 243, 255, 0.25);
-    --text-main: #e2e8f0;
-    --text-muted: #94a3b8;
+    --bg-space: #000000;
+    --neon-green: #00ff41;
+    --dark-green: #008f11;
+    --btc-orange: #ff8c00;
+    --glass-bg: rgba(5, 15, 8, 0.85);
+    --glass-border: rgba(0, 255, 65, 0.3);
+    --text-main: #00ff41;
+    --text-muted: #5cd678;
 }
 
 * {
@@ -26,7 +26,19 @@ body {
     line-height: 1.6;
 }
 
-/* Fondo de estrellas y nebulosa */
+/* Enlaces globales en naranja */
+a {
+    color: var(--btc-orange);
+    text-decoration: none;
+    transition: color 0.3s, text-shadow 0.3s;
+}
+
+a:hover {
+    color: #ffb74d;
+    text-shadow: 0 0 10px rgba(255, 140, 0, 0.7);
+}
+
+/* Fondo de estrellas y nebulosa negra/verde/naranja */
 #starfield {
     position: fixed;
     top: 0;
@@ -34,23 +46,23 @@ body {
     width: 100%;
     height: 100%;
     z-index: -2;
-    background: radial-gradient(ellipse at bottom, #131b3a 0%, #04050c 100%);
+    background: #000000;
 }
 
 .nebula-glow {
     position: fixed;
-    width: 600px;
-    height: 600px;
+    width: 550px;
+    height: 550px;
     border-radius: 50%;
-    filter: blur(130px);
+    filter: blur(150px);
     z-index: -1;
-    opacity: 0.35;
+    opacity: 0.16;
     pointer-events: none;
 }
 
-.glow-1 { top: -150px; left: -150px; background: var(--neon-purple); }
-.glow-2 { bottom: -150px; right: -150px; background: var(--neon-cyan); }
-.glow-3 { top: 40%; left: 50%; transform: translate(-50%, -50%); background: var(--btc-orange); opacity: 0.15; }
+.glow-1 { top: -150px; left: -150px; background: var(--neon-green); }
+.glow-2 { bottom: -150px; right: -150px; background: var(--btc-orange); }
+.glow-3 { top: 45%; left: 50%; transform: translate(-50%, -50%); background: var(--dark-green); opacity: 0.12; }
 
 /* Navegación */
 header {
@@ -61,7 +73,7 @@ header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: rgba(4, 5, 12, 0.8);
+    background: rgba(0, 0, 0, 0.92);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--glass-border);
     z-index: 1000;
@@ -72,23 +84,22 @@ header {
     font-size: 1.6rem;
     font-weight: 900;
     letter-spacing: 3px;
-    background: linear-gradient(90deg, var(--neon-cyan), var(--btc-orange));
+    background: linear-gradient(90deg, var(--neon-green), var(--btc-orange));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-    text-decoration: none;
 }
 
 nav a {
-    color: var(--text-main);
-    text-decoration: none;
+    color: var(--btc-orange);
     margin-left: 2rem;
     font-size: 0.95rem;
     font-weight: 600;
-    transition: color 0.3s;
+    letter-spacing: 0.5px;
 }
 
 nav a:hover {
-    color: var(--neon-cyan);
+    color: var(--neon-green);
+    text-shadow: 0 0 10px rgba(0, 255, 65, 0.7);
 }
 
 /* Sección Hero */
@@ -103,7 +114,7 @@ nav a:hover {
 }
 
 .badge {
-    background: rgba(247, 147, 26, 0.15);
+    background: rgba(255, 140, 0, 0.12);
     border: 1px solid var(--btc-orange);
     color: var(--btc-orange);
     padding: 0.4rem 1.2rem;
@@ -121,12 +132,13 @@ nav a:hover {
     font-weight: 900;
     line-height: 1.1;
     margin-bottom: 1.5rem;
-    text-shadow: 0 0 25px rgba(0, 243, 255, 0.4);
+    color: var(--neon-green);
+    text-shadow: 0 0 20px rgba(0, 255, 65, 0.35);
 }
 
 .hero h1 span {
     color: var(--btc-orange);
-    text-shadow: 0 0 25px rgba(247, 147, 26, 0.5);
+    text-shadow: 0 0 20px rgba(255, 140, 0, 0.5);
 }
 
 .hero p {
@@ -134,6 +146,10 @@ nav a:hover {
     font-size: 1.2rem;
     color: var(--text-muted);
     margin-bottom: 2.5rem;
+}
+
+.hero p strong {
+    color: var(--neon-green);
 }
 
 /* Botones */
@@ -145,17 +161,16 @@ nav a:hover {
 }
 
 .btn-download {
-    background: linear-gradient(135deg, var(--btc-orange), #ff5e00);
-    color: #fff;
+    background: linear-gradient(135deg, var(--btc-orange), #e65100);
+    color: #000000;
     font-family: 'Orbitron', sans-serif;
-    font-weight: 700;
+    font-weight: 900;
     font-size: 1rem;
     padding: 1.1rem 2.4rem;
     border: none;
     border-radius: 8px;
     cursor: pointer;
-    text-decoration: none;
-    box-shadow: 0 0 25px rgba(247, 147, 26, 0.5);
+    box-shadow: 0 0 25px rgba(255, 140, 0, 0.45);
     transition: transform 0.3s, box-shadow 0.3s;
     display: inline-flex;
     align-items: center;
@@ -164,26 +179,27 @@ nav a:hover {
 
 .btn-download:hover {
     transform: translateY(-3px);
-    box-shadow: 0 0 40px rgba(247, 147, 26, 0.85);
+    box-shadow: 0 0 40px rgba(255, 140, 0, 0.85);
 }
 
 .btn-secondary {
-    background: var(--glass-bg);
-    color: var(--neon-cyan);
+    background: #000000;
+    color: var(--btc-orange);
     font-family: 'Orbitron', sans-serif;
     font-weight: 700;
     font-size: 1rem;
     padding: 1.1rem 2.4rem;
-    border: 1px solid var(--neon-cyan);
+    border: 1px solid var(--btc-orange);
     border-radius: 8px;
-    text-decoration: none;
     cursor: pointer;
     transition: all 0.3s;
 }
 
 .btn-secondary:hover {
-    background: rgba(0, 243, 255, 0.15);
-    box-shadow: 0 0 20px rgba(0, 243, 255, 0.4);
+    background: rgba(255, 140, 0, 0.15);
+    color: var(--neon-green);
+    border-color: var(--neon-green);
+    box-shadow: 0 0 20px rgba(0, 255, 65, 0.35);
 }
 
 .iso-meta {
@@ -205,7 +221,8 @@ section {
     font-size: 2.2rem;
     text-align: center;
     margin-bottom: 1rem;
-    color: #fff;
+    color: var(--neon-green);
+    text-shadow: 0 0 15px rgba(0, 255, 65, 0.3);
 }
 
 .section-subtitle {
@@ -228,12 +245,13 @@ section {
     border-radius: 16px;
     padding: 2.2rem;
     backdrop-filter: blur(10px);
-    transition: transform 0.3s, border-color 0.3s;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
 }
 
 .card:hover {
     transform: translateY(-6px);
-    border-color: var(--neon-cyan);
+    border-color: var(--btc-orange);
+    box-shadow: 0 0 25px rgba(0, 255, 65, 0.15);
 }
 
 .card-icon {
@@ -245,7 +263,19 @@ section {
     font-family: 'Orbitron', sans-serif;
     font-size: 1.25rem;
     margin-bottom: 0.8rem;
-    color: var(--neon-cyan);
+    color: var(--btc-orange);
+}
+
+.card p {
+    color: var(--text-muted);
+}
+
+.card code, .step-item code {
+    color: var(--neon-green);
+    background: rgba(0, 255, 65, 0.1);
+    padding: 0.1rem 0.4rem;
+    border-radius: 4px;
+    font-family: 'Fira Code', monospace;
 }
 
 /* Tabla de Requisitos */
@@ -261,13 +291,18 @@ section {
 .specs-table th, .specs-table td {
     padding: 1.2rem 1.5rem;
     text-align: left;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(0, 255, 65, 0.15);
+    color: var(--text-muted);
+}
+
+.specs-table td strong {
+    color: var(--neon-green);
 }
 
 .specs-table th {
-    background: rgba(0, 243, 255, 0.1);
+    background: rgba(0, 255, 65, 0.1);
     font-family: 'Orbitron', sans-serif;
-    color: var(--neon-cyan);
+    color: var(--btc-orange);
     font-size: 0.95rem;
 }
 
@@ -277,26 +312,26 @@ section {
 
 /* Terminal de Instalación */
 .terminal-box {
-    background: #070a14;
-    border: 1px solid var(--neon-purple);
+    background: #020502;
+    border: 1px solid var(--neon-green);
     border-radius: 12px;
     overflow: hidden;
-    box-shadow: 0 0 30px rgba(181, 55, 242, 0.25);
+    box-shadow: 0 0 30px rgba(0, 255, 65, 0.18);
 }
 
 .terminal-header {
-    background: #12172b;
+    background: #071209;
     padding: 0.8rem 1.2rem;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid rgba(0, 255, 65, 0.2);
 }
 
 .terminal-title {
     font-family: 'Fira Code', monospace;
     font-size: 0.85rem;
-    color: #94a3b8;
+    color: var(--text-muted);
 }
 
 .dots {
@@ -307,36 +342,37 @@ section {
 .dot { width: 12px; height: 12px; border-radius: 50%; }
 .red { background: #ff5f56; }
 .yellow { background: #ffbd2e; }
-.green { background: #27c93f; }
+.green { background: #00ff41; }
 
 .copy-btn {
-    background: rgba(0, 243, 255, 0.15);
-    color: var(--neon-cyan);
-    border: 1px solid var(--neon-cyan);
+    background: rgba(255, 140, 0, 0.15);
+    color: var(--btc-orange);
+    border: 1px solid var(--btc-orange);
     padding: 0.3rem 0.8rem;
     border-radius: 6px;
     cursor: pointer;
     font-family: 'Fira Code', monospace;
     font-size: 0.8rem;
-    transition: background 0.2s;
+    transition: all 0.2s;
 }
 
 .copy-btn:hover {
-    background: var(--neon-cyan);
-    color: #000;
+    background: var(--btc-orange);
+    color: #000000;
+    font-weight: 600;
 }
 
 pre {
     padding: 1.5rem;
     font-family: 'Fira Code', monospace;
     font-size: 0.9rem;
-    color: #a5f3fc;
+    color: var(--neon-green);
     overflow-x: auto;
     line-height: 1.7;
 }
 
-.comment { color: #64748b; }
-.cmd { color: #f7931a; }
+.comment { color: #3a7d44; }
+.cmd { color: var(--btc-orange); font-weight: 600; }
 
 /* Pasos de instalación */
 .steps {
@@ -347,7 +383,7 @@ pre {
 }
 
 .step-item {
-    background: rgba(255, 255, 255, 0.03);
+    background: rgba(0, 255, 65, 0.03);
     border-left: 3px solid var(--btc-orange);
     padding: 1.5rem;
     border-radius: 0 12px 12px 0;
@@ -359,6 +395,15 @@ pre {
     font-weight: 700;
     font-size: 0.9rem;
     margin-bottom: 0.4rem;
+}
+
+.step-item h4 {
+    color: var(--neon-green);
+    margin-bottom: 0.4rem;
+}
+
+.step-item p {
+    color: var(--text-muted);
 }
 
 /* Verificación SHA-256 */
@@ -378,11 +423,12 @@ pre {
 
 .hash-code {
     display: block;
-    background: #04050c;
+    background: #000000;
+    border: 1px solid rgba(0, 255, 65, 0.3);
     padding: 1rem;
     border-radius: 8px;
     word-break: break-all;
-    color: var(--neon-cyan);
+    color: var(--neon-green);
     font-family: 'Fira Code', monospace;
 }
 
@@ -391,7 +437,7 @@ pre {
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.85);
+    background: rgba(0, 0, 0, 0.92);
     backdrop-filter: blur(8px);
     z-index: 2000;
     justify-content: center;
@@ -400,19 +446,19 @@ pre {
 }
 
 .modal-content {
-    background: #0d1224;
-    border: 1px solid var(--neon-cyan);
+    background: #030a04;
+    border: 1px solid var(--neon-green);
     padding: 2.5rem;
     border-radius: 16px;
     max-width: 500px;
     width: 100%;
     text-align: center;
-    box-shadow: 0 0 40px rgba(0, 243, 255, 0.3);
+    box-shadow: 0 0 40px rgba(0, 255, 65, 0.25);
 }
 
 .modal-title {
     font-family: 'Orbitron', sans-serif;
-    color: var(--neon-cyan);
+    color: var(--neon-green);
     margin-bottom: 0.5rem;
 }
 
@@ -424,41 +470,40 @@ pre {
 .modal-status {
     font-family: 'Fira Code', monospace;
     font-size: 0.85rem;
-    color: var(--btc-orange);
-    margin-bottom: 1.5rem;
+color: var(--btc-orange);
+margin-bottom: 1.5rem;
 }
-
 .progress-bar {
-    width: 100%;
-    height: 10px;
-    background: #1e293b;
-    border-radius: 10px;
-    margin: 1.5rem 0;
-    overflow: hidden;
+width: 100%;
+height: 10px;
+background: #0a1f0d;
+border: 1px solid rgba(0, 255, 65, 0.3);
+border-radius: 10px;
+margin: 1.5rem 0;
+overflow: hidden;
 }
-
 .progress-fill {
-    height: 100%;
-    width: 0%;
-    background: linear-gradient(90deg, var(--neon-cyan), var(--btc-orange));
-    transition: width 0.2s;
+height: 100%;
+width: 0%;
+background: linear-gradient(90deg, var(--neon-green), var(--btc-orange));
+transition: width 0.2s;
 }
-
 /* Pie de página */
 footer {
-    text-align: center;
-    padding: 3rem 5%;
-    border-top: 1px solid var(--glass-border);
-    color: var(--text-muted);
-    font-size: 0.9rem;
+text-align: center;
+padding: 3rem 5%;
+border-top: 1px solid var(--glass-border);
+color: var(--text-muted);
+font-size: 0.9rem;
 }
-
+footer strong {
+color: var(--neon-green);
+}
 .footer-sub {
-    margin-top: 0.5rem;
-    font-size: 0.8rem;
+margin-top: 0.5rem;
+font-size: 0.8rem;
 }
-
 @media (max-width: 768px) {
-    nav { display: none; }
-    .hero h1 { font-size: 2.4rem; }
+nav { display: none; }
+.hero h1 { font-size: 2.4rem; }
 }
