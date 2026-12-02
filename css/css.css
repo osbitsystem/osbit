@@ -1,0 +1,464 @@
+@import url('https://googleapis.com');
+
+:root {
+    --bg-space: #04050c;
+    --neon-cyan: #00f3ff;
+    --neon-purple: #b537f2;
+    --btc-orange: #f7931a;
+    --glass-bg: rgba(15, 20, 40, 0.65);
+    --glass-border: rgba(0, 243, 255, 0.25);
+    --text-main: #e2e8f0;
+    --text-muted: #94a3b8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-space);
+    color: var(--text-main);
+    font-family: 'Space Grotesk', sans-serif;
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* Fondo de estrellas y nebulosa */
+#starfield {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    background: radial-gradient(ellipse at bottom, #131b3a 0%, #04050c 100%);
+}
+
+.nebula-glow {
+    position: fixed;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    filter: blur(130px);
+    z-index: -1;
+    opacity: 0.35;
+    pointer-events: none;
+}
+
+.glow-1 { top: -150px; left: -150px; background: var(--neon-purple); }
+.glow-2 { bottom: -150px; right: -150px; background: var(--neon-cyan); }
+.glow-3 { top: 40%; left: 50%; transform: translate(-50%, -50%); background: var(--btc-orange); opacity: 0.15; }
+
+/* Navegación */
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 1.2rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(4, 5, 12, 0.8);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--glass-border);
+    z-index: 1000;
+}
+
+.logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 900;
+    letter-spacing: 3px;
+    background: linear-gradient(90deg, var(--neon-cyan), var(--btc-orange));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-decoration: none;
+}
+
+nav a {
+    color: var(--text-main);
+    text-decoration: none;
+    margin-left: 2rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: var(--neon-cyan);
+}
+
+/* Sección Hero */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 7rem 5% 4rem;
+}
+
+.badge {
+    background: rgba(247, 147, 26, 0.15);
+    border: 1px solid var(--btc-orange);
+    color: var(--btc-orange);
+    padding: 0.4rem 1.2rem;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(2.5rem, 6vw, 4.8rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    text-shadow: 0 0 25px rgba(0, 243, 255, 0.4);
+}
+
+.hero h1 span {
+    color: var(--btc-orange);
+    text-shadow: 0 0 25px rgba(247, 147, 26, 0.5);
+}
+
+.hero p {
+    max-width: 720px;
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    margin-bottom: 2.5rem;
+}
+
+/* Botones */
+.cta-group {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.btn-download {
+    background: linear-gradient(135deg, var(--btc-orange), #ff5e00);
+    color: #fff;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 1.1rem 2.4rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow: 0 0 25px rgba(247, 147, 26, 0.5);
+    transition: transform 0.3s, box-shadow 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.btn-download:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 40px rgba(247, 147, 26, 0.85);
+}
+
+.btn-secondary {
+    background: var(--glass-bg);
+    color: var(--neon-cyan);
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 1.1rem 2.4rem;
+    border: 1px solid var(--neon-cyan);
+    border-radius: 8px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-secondary:hover {
+    background: rgba(0, 243, 255, 0.15);
+    box-shadow: 0 0 20px rgba(0, 243, 255, 0.4);
+}
+
+.iso-meta {
+    margin-top: 1.2rem;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+/* Contenedores Generales */
+section {
+    padding: 5rem 8%;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+.section-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2.2rem;
+    text-align: center;
+    margin-bottom: 1rem;
+    color: #fff;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: var(--text-muted);
+    max-width: 650px;
+    margin: 0 auto 3.5rem;
+}
+
+/* Tarjetas de Características */
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 2rem;
+}
+
+.card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    padding: 2.2rem;
+    backdrop-filter: blur(10px);
+    transition: transform 0.3s, border-color 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    border-color: var(--neon-cyan);
+}
+
+.card-icon {
+    font-size: 2.2rem;
+    margin-bottom: 1rem;
+}
+
+.card h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.25rem;
+    margin-bottom: 0.8rem;
+    color: var(--neon-cyan);
+}
+
+/* Tabla de Requisitos */
+.specs-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--glass-bg);
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--glass-border);
+}
+
+.specs-table th, .specs-table td {
+    padding: 1.2rem 1.5rem;
+    text-align: left;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.specs-table th {
+    background: rgba(0, 243, 255, 0.1);
+    font-family: 'Orbitron', sans-serif;
+    color: var(--neon-cyan);
+    font-size: 0.95rem;
+}
+
+.specs-table tr:last-child td {
+    border-bottom: none;
+}
+
+/* Terminal de Instalación */
+.terminal-box {
+    background: #070a14;
+    border: 1px solid var(--neon-purple);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 0 30px rgba(181, 55, 242, 0.25);
+}
+
+.terminal-header {
+    background: #12172b;
+    padding: 0.8rem 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.terminal-title {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.85rem;
+    color: #94a3b8;
+}
+
+.dots {
+    display: flex;
+    gap: 8px;
+}
+
+.dot { width: 12px; height: 12px; border-radius: 50%; }
+.red { background: #ff5f56; }
+.yellow { background: #ffbd2e; }
+.green { background: #27c93f; }
+
+.copy-btn {
+    background: rgba(0, 243, 255, 0.15);
+    color: var(--neon-cyan);
+    border: 1px solid var(--neon-cyan);
+    padding: 0.3rem 0.8rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.8rem;
+    transition: background 0.2s;
+}
+
+.copy-btn:hover {
+    background: var(--neon-cyan);
+    color: #000;
+}
+
+pre {
+    padding: 1.5rem;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.9rem;
+    color: #a5f3fc;
+    overflow-x: auto;
+    line-height: 1.7;
+}
+
+.comment { color: #64748b; }
+.cmd { color: #f7931a; }
+
+/* Pasos de instalación */
+.steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+}
+
+.step-item {
+    background: rgba(255, 255, 255, 0.03);
+    border-left: 3px solid var(--btc-orange);
+    padding: 1.5rem;
+    border-radius: 0 12px 12px 0;
+}
+
+.step-num {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--btc-orange);
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-bottom: 0.4rem;
+}
+
+/* Verificación SHA-256 */
+.verify-card {
+    text-align: center;
+    border-color: var(--btc-orange);
+}
+
+.verify-card .verify-title {
+    color: var(--btc-orange);
+}
+
+.verify-desc {
+    margin-bottom: 1rem;
+    color: var(--text-muted);
+}
+
+.hash-code {
+    display: block;
+    background: #04050c;
+    padding: 1rem;
+    border-radius: 8px;
+    word-break: break-all;
+    color: var(--neon-cyan);
+    font-family: 'Fira Code', monospace;
+}
+
+/* Modal de Descarga */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+}
+
+.modal-content {
+    background: #0d1224;
+    border: 1px solid var(--neon-cyan);
+    padding: 2.5rem;
+    border-radius: 16px;
+    max-width: 500px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 0 40px rgba(0, 243, 255, 0.3);
+}
+
+.modal-title {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--neon-cyan);
+    margin-bottom: 0.5rem;
+}
+
+.modal-desc {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.modal-status {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.85rem;
+    color: var(--btc-orange);
+    margin-bottom: 1.5rem;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 10px;
+    background: #1e293b;
+    border-radius: 10px;
+    margin: 1.5rem 0;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--neon-cyan), var(--btc-orange));
+    transition: width 0.2s;
+}
+
+/* Pie de página */
+footer {
+    text-align: center;
+    padding: 3rem 5%;
+    border-top: 1px solid var(--glass-border);
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.footer-sub {
+    margin-top: 0.5rem;
+    font-size: 0.8rem;
+}
+
+@media (max-width: 768px) {
+    nav { display: none; }
+    .hero h1 { font-size: 2.4rem; }
+}
