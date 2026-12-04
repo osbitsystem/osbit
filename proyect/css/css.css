@@ -1,0 +1,307 @@
+/* ==========================================================================
+   ABCOIN (ABC) - Tema Oficial Web3 / DeFi Dark & Gold
+   ========================================================================== */
+
+:root {
+    --bg-main: #0b0e14;
+    --bg-card: rgba(22, 27, 38, 0.85);
+    --bg-input: #111622;
+    --border-color: rgba(247, 147, 26, 0.25);
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --gold-primary: #f7931a;
+    --gold-hover: #ffaa3b;
+    --gold-glow: rgba(247, 147, 26, 0.35);
+    --text-main: #f3f4f6;
+    --text-muted: #9ca3af;
+    --success: #10b981;
+    --accent-blue: #3b82f6;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background-color: var(--bg-main);
+    background-image: 
+        radial-gradient(circle at 15% 15%, rgba(247, 147, 26, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 85% 85%, rgba(59, 130, 246, 0.08) 0%, transparent 40%);
+    color: var(--text-main);
+    line-height: 1.6;
+    min-height: 100vh;
+    max-width: 1050px !important;
+    margin: 0 auto !important;
+    padding: 25px 20px 60px 20px !important;
+}
+
+/* ==========================================================================
+   Barra de Navegación (Navbar)
+   ========================================================================== */
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    background: var(--bg-card);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border-subtle);
+    padding: 15px 24px;
+    border-radius: 16px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+nav a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 8px 14px;
+    border-radius: 10px;
+    transition: all 0.25s ease;
+}
+
+nav a:hover, nav a strong {
+    color: var(--gold-primary);
+    background: rgba(247, 147, 26, 0.1);
+}
+
+/* Botón Conectar Wallet */
+#walletStatus {
+    float: none !important;
+    width: auto !important;
+    background: linear-gradient(135deg, var(--gold-primary), #d97706) !important;
+    color: #0b0e14 !important;
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 10px 20px !important;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 15px var(--gold-glow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#walletStatus:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(247, 147, 26, 0.55);
+}
+
+/* ==========================================================================
+   Tipografía y Encabezados
+   ========================================================================== */
+hr {
+    border: none;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border-subtle), transparent);
+    margin: 28px 0;
+}
+
+h1 {
+    font-size: 2.3rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    margin-bottom: 10px;
+    background: linear-gradient(90deg, #ffffff, var(--gold-primary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+h2 {
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 12px;
+}
+
+p {
+    color: var(--text-muted);
+    margin-bottom: 15px;
+}
+
+p strong, label strong {
+    color: var(--text-main);
+}
+
+/* ==========================================================================
+   Tarjetas, Contenedores y Tokenomics
+   ========================================================================== */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 24px;
+    margin-top: 25px;
+}
+
+.card, div[style*="background: #f4f4f4"], div[style*="background: #e9ecef"] {
+    background: var(--bg-card) !important;
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: 18px !important;
+    padding: 26px !important;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    transition: border-color 0.3s ease;
+}
+
+.card:hover {
+    border-color: var(--border-color) !important;
+}
+
+/* Lista de Tokenomics en index.html */
+ul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 15px;
+    margin: 20px 0;
+}
+
+ul li {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-left: 4px solid var(--gold-primary);
+    padding: 16px 18px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--text-main);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+}
+
+/* ==========================================================================
+   Formularios, Inputs y Selectores
+   ========================================================================== */
+label {
+    display: block;
+    font-size: 0.9rem;
+    margin-bottom: 6px;
+    color: var(--text-muted);
+}
+
+input, select, textarea {
+    width: 100%;
+    background-color: var(--bg-input);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-main);
+    padding: 13px 16px;
+    border-radius: 12px;
+    font-size: 1rem;
+    margin-bottom: 16px;
+    outline: none;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: var(--gold-primary);
+    box-shadow: 0 0 0 3px rgba(247, 147, 26, 0.15);
+}
+
+input::placeholder, textarea::placeholder {
+    color: #525b6e;
+}
+
+/* ==========================================================================
+   Botones de Acción Principales
+   ========================================================================== */
+button:not(#walletStatus) {
+    width: 100%;
+    background: linear-gradient(135deg, var(--gold-primary), #e07b00) !important;
+    color: #0b0e14 !important;
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 14px 20px !important;
+    border: none;
+    border-radius: 12px !important;
+    cursor: pointer;
+    box-shadow: 0 6px 20px var(--gold-glow);
+    transition: all 0.25s ease;
+}
+
+button:not(#walletStatus):hover {
+    background: linear-gradient(135deg, var(--gold-hover), var(--gold-primary)) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(247, 147, 26, 0.5);
+}
+
+button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+/* ==========================================================================
+   Indicadores de Precio y Estados de Transacción
+   ========================================================================== */
+#btcPrice {
+    color: var(--gold-primary);
+    font-weight: 800;
+    font-size: 1.15rem;
+}
+
+#abcPreview, #estimatedABC {
+    color: var(--success) !important;
+    font-weight: 800;
+    font-size: 1.65rem !important;
+    display: inline-block;
+    margin-top: 4px;
+}
+
+#txStatus, #contractStatus, #formStatus {
+    margin-top: 14px !important;
+    font-size: 0.9rem !important;
+    font-weight: 600;
+    color: var(--gold-hover) !important;
+}
+
+/* ==========================================================================
+   Enlaces de Redes Sociales (redeem.html)
+   ========================================================================== */
+.social-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 12px 0 18px 0;
+}
+
+.social-links a {
+    flex: 1;
+    min-width: 100px;
+    text-align: center;
+    background: var(--bg-input) !important;
+    color: var(--text-main) !important;
+    border: 1px solid var(--border-subtle);
+    padding: 10px 14px !important;
+    border-radius: 10px !important;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.88rem;
+    transition: all 0.2s ease;
+}
+
+.social-links a:hover {
+    border-color: var(--gold-primary);
+    color: var(--gold-primary) !important;
+    transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   Adaptación Móvil (Responsive)
+   ========================================================================== */
+@media (max-width: 650px) {
+    nav {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+    h1 {
+        font-size: 1.8rem;
+    }
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
