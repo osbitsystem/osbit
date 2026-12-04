@@ -192,6 +192,31 @@
             document.getElementById("formStatus").innerText = "✅ Solicitud registrada. Un propietario EVM te contactará pronto.";
             document.getElementById("otcForm").reset();
         }
+        // ==========================================================================
+// Importar ABCOIN (ABC) automáticamente a MetaMask (EIP-747)
+// ==========================================================================
+async function importABCToWallet() {
+    if (!window.ethereum) return alert("Instala MetaMask o una wallet compatible.");
+    if (ABC_ADDRESS === "TU_CONTRATO_ABCOIN_AQUI") {
+        return alert("Primero configura la dirección real del contrato ABC en app.js.");
+    }
+
+    try {
+        await window.ethereum.request({
+            method: "wallet_watchAsset",
+            params: {
+                type: "ERC20",
+                options: {
+                    address: ABC_ADDRESS,
+                    symbol: "ABC",
+                    decimals: 18
+                }
+            }
+        });
+    } catch (error) {
+        console.error("Error importando ABC a MetaMask:", error);
+    }
+}
     </script>
 </body>
 </html>
