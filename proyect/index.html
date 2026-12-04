@@ -30,10 +30,6 @@
 
     <h1>Depósito de Garantías por ABCOIN (ABC)</h1>
     <p>Envía activos EVM reconocidos (ETH, BNB, USDT, BTCB) como respaldo y obtén ABC al valor exacto del mercado.</p>
-    <button onclick="importABCToWallet()" style="max-width: 340px; margin-bottom: 20px;">
-    🦊 Agregar / Importar ABCOIN (ABC) a Wallet
-    </button>
-
     <div class="grid">
         <!-- OPCIÓN 1: AUTOMÁTICO VÍA CONTRATO INTELIGENTE -->
         <div class="card">
@@ -58,6 +54,9 @@
 
             <button class="btn-contract" id="depositBtn" onclick="depositCollateral()">Depositar Garantía y Recibir ABC</button>
             <p id="contractStatus" style="font-size: 13px; color: #555; margin-top: 10px;"></p>
+            <button onclick="importABCToWallet()" style="max-width: 340px; margin-bottom: 20px;">
+            🦊 Agregar / Importar ABCOIN (ABC) a Wallet
+            </button>
         </div>
 
         <!-- OPCIÓN 2: TRATO DIRECTO / FORMULARIO Y REDES SOCIALES -->
