@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Faucet Airdrop ABCOIN</title>
+    <script src="https://cloudflare.com"></script>
+    <script src="app.js" defer></script>
+</head>
+<body style="font-family: sans-serif; max-width: 800px; margin: auto; padding: 20px;">
+    <nav>
+        <a href="index.html">Inicio & Fábrica</a> | 
+        <a href="swap.html">Swap (Oráculo)</a> | 
+        <a href="faucet.html">Faucet Airdrop</a>
+        <button onclick="connectWallet()" id="walletStatus" style="float:right;">Conectar Wallet</button>
+    </nav>
+    <hr>
+    <h2>Faucet Oficial de ABCOIN (Fondo de 5,000,000 ABC)</h2>
+    <p>Reclama tu fracción diaria gratuita de ABC.</p>
+    <button onclick="claimAirdrop()" style="padding: 10px 20px; font-size: 16px;">Reclamar ABC Gratis</button>
+
+    <script>
+        async function claimAirdrop() {
+            const faucetContract = new ethers.Contract(FAUCET_ADDRESS, FAUCET_ABI, signer);
+            const tx = await faucetContract.claimTokens();
+            await tx.wait();
+            alert("¡Tokens reclamados y enviados a tu wallet!");
+        }
+    </script>
+</body>
+</html>
