@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Swap ABCOIN - Paridad BTC</title>
+    <script src="https://cloudflare.com"></script>
+    <script src="app.js" defer></script>
+</head>
+<body style="font-family: sans-serif; max-width: 600px; margin: auto; padding: 20px;">
+    <nav>
+        <a href="index.html">Inicio & Fábrica</a> | 
+        <a href="swap.html">Swap (Oráculo)</a> | 
+        <a href="faucet.html">Faucet Airdrop</a>
+        <button onclick="connectWallet()" id="walletStatus" style="float:right;">Conectar Wallet</button>
+    </nav>
+    <hr>
+    
+    <h2>Intercambio Directo 1 ABC = 1 BTC</h2>
+    <p>Tasa en vivo (Oráculo Chainlink): <strong id="btcPrice">Conecta tu wallet...</strong></p>
+    
+    <div style="background: #f4f4f4; padding: 20px; border-radius: 8px; margin-top: 20px;">
+        <label for="usdtInput"><strong>Pagas (USDT):</strong></label><br>
+        <input type="number" id="usdtInput" placeholder="Ej. 100" oninput="calculateLiveABC()" style="width: 100%; padding: 10px; margin-top: 5px; font-size: 16px; box-sizing: border-box;">
+        
+        <p style="margin-top: 20px; font-size: 18px;">
+            Recibirás aproximadamente:<br>
+            <strong id="abcPreview" style="color: #007bff; font-size: 24px;">0.00000000 ABC</strong>
+        </p>
+
+        <button id="swapBtn" onclick="executeSwap()" style="width: 100%; padding: 12px; font-size: 16px; background: #28a745; color: white; border: none; border-radius: 5px; cursor: pointer;">
+            Aprobar y Comprar ABC
+        </button>
+        <p id="txStatus" style="margin-top: 10px; font-size: 14px; color: #555;"></p>
+    </div>
+
+    <script>
+        // Dirección oficial de USDT en BSC Mainnet (Cámbiala si usas Testnet)
+        const USDT_ADDRESS = "0x55d398326f99059fF775485246999027B3197955"; 
+        const USDT_ABI = [
+            "function approve(address spender, uint256 amount) external returns (bool)",
+            "function allowance(address owner, address spender) view returns (uint256)"
+        ];
+
+        let currentBtcPriceUSD = 0;
+
+        // Sobrescribimos loadOraclePrice de app.js para guardar el valor numérico exacto
+        window.addEventListener('load', () => {
+            const originalConnect = window.connectWallet;
+            window.connectWallet = async function() {
+                await originalConnect();
+                await fetchNumericPrice();
+            };
+        });
+
+        async function fetchNumericPrice() {
+            if (!provider) return;
+            const contract = new ethers.Contract(ABC_ADDRESS, ABC_ABI, provider);
+            const rawPrice = await contract.getBitcoinPrice();
+            // Chainlink devuelve 8 decimales
+            currentBtcPriceUSD = Number(rawPrice) / 1e8; 
+            document.getElementById("btcPrice").innerText = currentBtcPriceUSD.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+            calculateLiveABC();
+        }
+
+        // Cálculo instantáneo al teclear
+        function calculateLiveABC() {
+            const usdtValue = parseFloat(document.getElementById("usdtInput").value);
+            const previewEl = document.getElementById("abcPreview");
+
+            if (!usdtValue || usdtValue <= 0 || currentBtcPriceUSD <= 0) {
+                previewEl.innerText = "0.00000000 ABC";
+                return;
+            }
+
+            // Fórmula idéntica a la del contrato inteligente
+            const estimatedABC = usdtValue / currentBtcPriceUSD;
+            previewEl.innerText = estimatedABC.toFixed(8) + " ABC";
+        }
+
+        // Ejecución segura en 2 pasos (Approve + Buy)
+        async function executeSwap() {
+            if (!signer) return alert("Primero conecta tu wallet.");
+            
+            const usdtVal = document.getElementById("usdtInput").value;
+            if (!usdtVal || usdtVal <= 0) return alert("Ingresa una cantidad válida de USDT.");
+
+            const statusEl = document.getElementById("txStatus");
+            const btn = document.getElementById("swapBtn");
+            btn.disabled = true;
+
+            try {
+                // USDT en BNB Smart Chain tiene 18 decimales
+                const amountWei = ethers.parseUnits(usdtVal.toString(), 18);
+                
+                const usdtContract = new ethers.Contract(USDT_ADDRESS, USDT_ABI, signer);
+                const swapContract = new ethers.Contract(SWAP_ADDRESS, SWAP_ABI, signer);
+
+                // Paso 1: Verificar si ya tiene permiso suficiente, si no, pedir aprobación
+                statusEl.innerText = "Paso 1/2: Verificando permiso de USDT...";
+                const currentAllowance = await usdtContract.allowance(userAddress, SWAP_ADDRESS);
+                
+                if (currentAllowance < amountWei) {
+                    statusEl.innerText = "Paso 1/2: Confirma la aprobación de USDT en MetaMask...";
+                    const approveTx = await usdtContract.approve(SWAP_ADDRESS, amountWei);
+                    await approveTx.wait();
+                }
+
+                // Paso 2: Ejecutar compra al precio del oráculo
+                statusEl.innerText = "Paso 2/2: Confirma la compra de ABCOIN en MetaMask...";
+                const buyTx = await swapContract.buyABCWithUSDT(amountWei);
+                await buyTx.wait();
+
+                statusEl.innerText = "✅ ¡Compra exitosa! Tus ABC ya están en tu wallet.";
+                document.getElementById("usdtInput").value = "";
+                calculateLiveABC();
+            } catch (error) {
+                console.error(error);
+                statusEl.innerText = "❌ Transacción cancelada o fallida.";
+            } finally {
+                btn.disabled = false;
+            }
+        }
+    </script>
+</body>
+</html>
