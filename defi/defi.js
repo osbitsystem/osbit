@@ -263,3 +263,65 @@ const approveTx = await tokenContract.approve(SWAP_ROUTER_CONTRACT, amountWei);
 await approveTx.wait();
 }
 }
+${t.symbol}
+
+${t.name}
+
+
+${displayAddr}
+
+`;
+});
+document.getElementById("tokenModal").style.display = "flex";
+}
+async function selectToken(index) {
+const chosen = TOKEN_LIST[index];
+const abcObj = TOKEN_LIST.find(t => t.isABC);
+const defaultPair = TOKEN_LIST.find(t => t.symbol === "USDT") || TOKEN_LIST[1];
+if (selectingSide === "from") {
+fromToken = chosen;
+toToken = chosen.isABC ? defaultPair : abcObj;
+} else {
+toToken = chosen;
+fromToken = chosen.isABC ? defaultPair : abcObj;
+}
+ document.getElementById("tokenModal").style.display = "none";
+const counterpart = fromToken.isABC ? toToken : fromToken;
+await fetchCounterpartPrice(counterpart);
+updateUI();
+await refreshBalances();
+}
+function closeTokenModal(e) {
+if (e.target.id === "tokenModal") {
+document.getElementById("tokenModal").style.display = "none";
+}
+}
+Token BEP-20 (USDT, ETH, BTCB o Token de Fábrica)
+else if (fromToken.isABC) {
+await ensureTokenApproval(fromToken.address, amountWei, "ABC", statusEl);
+statusEl.innerText = ⏳ Intercambiando ABC por ${toToken.symbol}...;
+tx = await routerContract.swapABCForToken(toToken.address, amountWei);
+}
+await tx.wait();
+statusEl.innerText = "✅ ¡Intercambio completado con éxito!";
+document.getElementById("fromAmount").value = "";
+document.getElementById("toAmount").value = "";
+await refreshBalances();
+} catch (err) {
+console.error(err);
+statusEl.innerText = "❌ Transacción cancelada o error de liquidez/registro en el Router.";
+} finally {
+btn.disabled = false;
+}
+// Función auxiliar para aprobar tokens ERC-20/BEP-20 antes del swap
+async function ensureTokenApproval(tokenAddress, amountWei, symbol, statusEl) {
+const tokenContract = new ethers.Contract(tokenAddress, ERC20_ABI, signer);
+statusEl.innerText = Paso 1/2: Verificando permiso de ${symbol}...;
+const allowance = await tokenContract.allowance(userAddress, SWAP_ROUTER_CONTRACT);
+if (allowance < amountWei) {
+statusEl.innerText = Paso 1/2: Aprueba el uso de ${symbol} en MetaMask...;
+const approveTx = await tokenContract.approve(SWAP_ROUTER_CONTRACT, amountWei);
+await approveTx.wait();
+}
+}
+}
