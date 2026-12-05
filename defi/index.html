@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABCOIN DeFi Swap</title>
+    <link rel="stylesheet" href="defi.css">
+    <script src="https://cloudflare.com"></script>
+    <script src="defi.js" defer></script>
+</head>
+<body>
+    <div class="topbar">
+        <div>
+            <a href="../index.html">← Volver a ABCOIN</a>
+            <a href="defi.html" class="active">Swap DeFi</a>
+        </div>
+        <button id="walletBtn" class="btn-wallet" onclick="connectDefiWallet()">Conectar Wallet</button>
+    </div>
+
+    <div class="swap-widget">
+        <div class="widget-header">
+            <span>Intercambiar</span>
+            <span id="oracleBadge">Oráculo BTC: --</span>
+        </div>
+
+        <!-- CAJA SUPERIOR: TOKEN QUE ENTREGAS -->
+        <div class="token-box">
+            <div class="box-label">
+                <span>Vendes</span>
+                <span id="fromBalance">Saldo: 0.00</span>
+            </div>
+            <div class="input-row">
+                <input type="number" id="fromAmount" placeholder="0.0" oninput="calculateQuote()">
+                <button class="token-pill" id="fromTokenBtn" onclick="openTokenModal('from')">
+                    <img id="fromLogo" src="logos/usdt.png" onerror="this.src='https://cryptologos.cc'">
+                    <span id="fromSymbol">USDT</span>
+                    <span>▼</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- BOTÓN CENTRAL PARA INVERTIR DIRECCIÓN (TOKEN <-> ABC) -->
+        <div class="switch-wrapper">
+            <button class="switch-btn" onclick="flipTokens()" title="Invertir dirección">↓</button>
+        </div>
+
+        <!-- CAJA INFERIOR: TOKEN QUE RECIBES -->
+        <div class="token-box">
+            <div class="box-label">
+                <span>Compras (Estimado)</span>
+                <span id="toBalance">Saldo: 0.00</span>
+            </div>
+            <div class="input-row">
+                <input type="number" id="toAmount" placeholder="0.0" readonly>
+                <button class="token-pill" id="toTokenBtn" onclick="openTokenModal('to')">
+                    <img id="toLogo" src="logos/abc.png" onerror="this.src='https://cryptologos.cc'">
+                    <span id="toSymbol">ABC</span>
+                    <span>▼</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="rate-info">
+            <span>Tasa de referencia:</span>
+            <span id="rateText">1 ABC = -- USDT</span>
+        </div>
+
+        <button id="swapActionBtn" class="btn-swap-main" onclick="executeDefiSwap()">
+            Conectar Wallet para Intercambiar
+        </button>
+        <p id="defiStatus" style="text-align:center; font-size:0.85rem; margin-top:10px; color:#f7931a;"></p>
+    </div>
+
+    <!-- MODAL PARA ELEGIR TOKENS DE TU LISTA -->
+    <div class="modal-overlay" id="tokenModal" onclick="closeTokenModal(event)">
+        <div class="modal-card">
+            <div style="display:flex; justify-content:space-between; margin-bottom:15px;">
+                <strong>Selecciona un token</strong>
+                <span style="cursor:pointer;" onclick="document.getElementById('tokenModal').style.display='none'">✕</span>
+            </div>
+            <div id="tokenListContainer"></div>
+        </div>
+    </div>
+</body>
+</html>
